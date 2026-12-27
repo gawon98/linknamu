@@ -4,8 +4,29 @@
 
 :root {
   color-scheme: light;
+  background-color: #fbe6d6;
 }
 
 .dark {
   color-scheme: dark;
+  background-color: #1c1512;
+}
+
+/* 스크롤해도 그라데이션이 끊기지 않도록 화면에 고정한 배경입니다. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60rem 36rem at 10% -10%, #fffdf5 0%, transparent 65%),
+    radial-gradient(44rem 36rem at 100% 85%, #fbcdb4 0%, transparent 70%),
+    linear-gradient(165deg, #fff8ea 0%, #fdebdb 55%, #fbdcc8 100%);
+}
+
+.dark body::before {
+  background:
+    radial-gradient(50rem 32rem at 10% -10%, #453026 0%, transparent 65%),
+    radial-gradient(44rem 36rem at 100% 90%, #4d2c22 0%, transparent 70%),
+    linear-gradient(165deg, #261c18 0%, #1c1512 100%);
 }

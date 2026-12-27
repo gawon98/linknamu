@@ -16,7 +16,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label="라이트/다크 모드 전환"
-      className="flex h-11 w-11 items-center justify-center rounded-full text-xl hover:bg-emerald-900/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 dark:hover:bg-white/10"
+      className="flex h-11 w-11 items-center justify-center rounded-full text-lg transition-colors hover:bg-white/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700 dark:focus-visible:outline-orange-300 dark:hover:bg-white/10"
     >
       <span aria-hidden="true" className="dark:hidden">🌙</span>
       <span aria-hidden="true" className="hidden dark:inline">☀️</span>
