@@ -15,12 +15,16 @@ export async function getClickCounts(): Promise<Record<string, number> | null> {
   }
 }
 
-/** 클릭 수를 1 늘립니다. DB가 설정되지 않았으면 false를 반환합니다. */
-export async function incrementClick(id: string): Promise<boolean> {
+/** 클릭 수를 1 늘리고 늘어난 값을 반환합니다. DB가 설정되지 않았으면 null을 반환합니다. */
+export async function incrementClick(id: string): Promise<number | null> {
   const db = await getDb();
-  if (!db) return false;
-  await db
+  if (!db) return null;
+  const doc = await db
     .collection<ClickDoc>("clicks")
-    .updateOne({ _id: id }, { $inc: { count: 1 } }, { upsert: true });
-  return true;
+    .findOneAndUpdate(
+      { _id: id },
+      { $inc: { count: 1 } },
+      { upsert: true, returnDocument: "after" },
+    );
+  return doc?.count ?? null;
 }

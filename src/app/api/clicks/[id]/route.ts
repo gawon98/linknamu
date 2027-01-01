@@ -14,8 +14,9 @@ export async function POST(
   }
 
   try {
-    if (await incrementClick(id)) {
-      return new NextResponse(null, { status: 204 });
+    const count = await incrementClick(id);
+    if (count !== null) {
+      return NextResponse.json({ count });
     }
   } catch (error) {
     console.error("클릭 수를 저장하지 못했습니다.", error);
